@@ -1,0 +1,5 @@
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+atml_pa4_work/
+atml-pa4-datasets/
