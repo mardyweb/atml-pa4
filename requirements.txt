@@ -1,0 +1,8 @@
+# PyTorch: use the CUDA build that ships with the Colab GPU runtime.
+transformers==4.57.1
+huggingface_hub==0.36.2
+datasets>=3,<5
+numpy
+pandas
+matplotlib
+jinja2
