@@ -1,0 +1,17 @@
+draft,kind,gamma,alternative,upfront_distillation_and_merge_s,latency_s,saving_s_per_request,break_even_requests,verdict
+off_6304,off-policy,2,target-only decoding,452.9265,1.609,-0.2385,,never pays back (slower per request)
+off_6304,off-policy,2,speculation with the original draft,452.9265,1.609,0.0212,21372.0,pays back
+off_6304,off-policy,4,target-only decoding,452.9265,1.6698,-0.2993,,never pays back (slower per request)
+off_6304,off-policy,4,speculation with the original draft,452.9265,1.6698,-0.0029,,never pays back (slower per request)
+on_6304,on-policy,2,target-only decoding,1884.4161,1.6091,-0.2387,,never pays back (slower per request)
+on_6304,on-policy,2,speculation with the original draft,1884.4161,1.6091,0.0211,89314.0,pays back
+on_6304,on-policy,4,target-only decoding,1884.4161,1.6456,-0.2752,,never pays back (slower per request)
+on_6304,on-policy,4,speculation with the original draft,1884.4161,1.6456,0.0212,88701.0,pays back
+off_6305,off-policy,2,target-only decoding,453.8783,1.5748,-0.2011,,never pays back (slower per request)
+off_6305,off-policy,2,speculation with the original draft,453.8783,1.5748,0.0554,8193.0,pays back
+off_6305,off-policy,4,target-only decoding,453.8783,1.6254,-0.2517,,never pays back (slower per request)
+off_6305,off-policy,4,speculation with the original draft,453.8783,1.6254,0.0415,10947.0,pays back
+on_6305,on-policy,2,target-only decoding,1875.7337,1.6159,-0.2442,,never pays back (slower per request)
+on_6305,on-policy,2,speculation with the original draft,1875.7337,1.6159,0.0143,131614.0,pays back
+on_6305,on-policy,4,target-only decoding,1875.7337,1.6866,-0.3148,,never pays back (slower per request)
+on_6305,on-policy,4,speculation with the original draft,1875.7337,1.6866,-0.0197,,never pays back (slower per request)

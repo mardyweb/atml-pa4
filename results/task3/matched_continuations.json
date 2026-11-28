@@ -1,0 +1,383 @@
+{
+ "selection": "per workload: lowest and highest accepted/examined of the original draft at gamma 4, repetition 0",
+ "cases": [
+  {
+   "prompt_id": "GSM8K-0017",
+   "workload": "math",
+   "prompt": "Jon runs a triathlon.  It takes him 40 minutes for the swim, an hour and 20 minutes for the bike ride and 50 minutes for the run.  Compared to Jon, James finishes the swim 10% faster but takes 5 minutes longer on the bike.  If Jon won by 10 minutes, how long did it take James to do the run?",
+   "gold": "59",
+   "cap": 64,
+   "continuations": [
+    {
+     "path": "speculative, draft on_6304, gamma 4",
+     "text": "Since a race is won by 10 minutes, James\u2019 time was 30 minutes less than Jon\u2019s.\n\nThen, it took James 40 minutes minus 30 minutes, which is 10 minutes swimming.\n\nFor the bike ride, James took a whole 50 minutes plus 5 minutes",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 40,
+     "examined": 58,
+     "target_passes": 24
+    },
+    {
+     "path": "speculative, draft off_6305, gamma 4",
+     "text": "Since a race is described as a triathlon, there are three segments of time: swim, bike, and run. Let's denote these individual times as follows:\n\n- \\( S \\) is the time Jon took for the swim.\n- \\( B \\) is the time Jon took for the bike.\n- \\( R",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 42,
+     "examined": 56,
+     "target_passes": 22
+    },
+    {
+     "path": "speculative, draft on_6305, gamma 4",
+     "text": "To determine how long it took James to finish the run, we need to calculate the total time Jon took and then find out Jon's final running time based on the information given. Once we know Jon's final running time, we can subtract that from the total time Jon took to find James's total time, and then",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 41,
+     "examined": 57,
+     "target_passes": 23
+    },
+    {
+     "path": "target-only",
+     "text": "Since a race is typically run in the order of the race distance traveled, Qwen's condition that Jon wins by 10 minutes is strictly relative to the final leg of the triathlon, the run. In particular, suppose the finish line for Jon matches the start line for of James, who takes 15",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 0,
+     "examined": 0,
+     "target_passes": 64
+    },
+    {
+     "path": "speculative, draft original, gamma 4",
+     "text": "Since a race is described as a triathlon, Jon's finish line time for both of the bike and run portions of the race is not provided. \n\nHowever, comparing to Jon, James completes his swim in 40 minutes/ 10% = 40 * 0. 1 = 4",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 37,
+     "examined": 59,
+     "target_passes": 27
+    },
+    {
+     "path": "speculative, draft off_6304, gamma 4",
+     "text": "Since a race is held in three parts, swim, bike and run, and the total time difference is 10 minutes for Jon of the swim part thus the total win time must be 3*10 mins as the first three stages take Jon a total of 30 mins less than Jon's total winning",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 40,
+     "examined": 57,
+     "target_passes": 24
+    }
+   ]
+  },
+  {
+   "prompt_id": "GSM8K-0033",
+   "workload": "math",
+   "prompt": "An electronics seller bought 5 phones for $700 each and gives the seller $4000 in dollar bills. How much will the seller give back in change?",
+   "gold": "500",
+   "cap": 64,
+   "continuations": [
+    {
+     "path": "speculative, draft off_6305, gamma 4",
+     "text": "To determine how much change the seller will give back, we need to follow these steps:\n\n1. Calculate the total cost of the 5 phones.\n2. Subtract the total cost of the phones from the amount of money given to find the change.\n\nFirst, let's calculate the total cost of the phones:\n\\[ ",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 50,
+     "examined": 51,
+     "target_passes": 14
+    },
+    {
+     "path": "speculative, draft on_6305, gamma 4",
+     "text": "The electronics seller bought 5 phones for $700 each, so the total cost of the phones is:\n\n5 phones * $700/phone = $3500\n\nThe seller received $4000 in dollar bills as payment. To find out how much change the seller will give,",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 47,
+     "examined": 55,
+     "target_passes": 17
+    },
+    {
+     "path": "speculative, draft original, gamma 4",
+     "text": "To determine how much change the seller will give back, we need to follow these steps:\n\n1. Calculate the total cost of the 5 phones.\n2. Subtract the total cost of the phones from the amount of money given to find the change.\n\nFirst, let's calculate the total cost of the 5 phones:\n",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 50,
+     "examined": 51,
+     "target_passes": 14
+    },
+    {
+     "path": "target-only",
+     "text": "To determine how much change the electronics seller will give back, we need to follow these steps:\n\n1. Calculate the total cost of the 5 phones.\n2. Subtract the total cost from the $4000 given by the buyer to find the change.\n\nFirst, let's calculate the total cost of the ",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 0,
+     "examined": 0,
+     "target_passes": 64
+    },
+    {
+     "path": "speculative, draft off_6304, gamma 4",
+     "text": "To determine how much change the seller will give back, we need to calculate the total cost of the 5 phones and then subtract that from the amount of money given to the seller.\n\n1. Calculate the total cost of the 5 phones.\n\\[ 5 \\text{ phones} \\times \\$700 \\",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 47,
+     "examined": 53,
+     "target_passes": 17
+    },
+    {
+     "path": "speculative, draft on_6304, gamma 4",
+     "text": "To determine how much change the seller will give back, we need to follow these steps:\n\n1. Calculate the total cost of the 5 phones.\n2. Subtract that total cost from the amount of money given in the dollar bills to find the change.\n\nFirst, let's calculate the total cost of the 5 phones",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 49,
+     "examined": 53,
+     "target_passes": 15
+    }
+   ]
+  },
+  {
+   "prompt_id": "SHORT-familiar-0023",
+   "workload": "familiar",
+   "prompt": "Shipping label: destination code US, serial 744. Output the destination code.",
+   "gold": "US",
+   "cap": 64,
+   "continuations": [
+    {
+     "path": "speculative, draft off_6305, gamma 4",
+     "text": "The destination code for shipping labeled \"US, serial 744\" is US.<|im_end|>",
+     "output_tokens": 19,
+     "truncated": false,
+     "accepted": 14,
+     "examined": 17,
+     "target_passes": 6
+    },
+    {
+     "path": "speculative, draft on_6305, gamma 4",
+     "text": "The destination code for shipping labeled \"US, serial 744\" is US.<|im_end|>",
+     "output_tokens": 19,
+     "truncated": false,
+     "accepted": 14,
+     "examined": 17,
+     "target_passes": 6
+    },
+    {
+     "path": "speculative, draft original, gamma 4",
+     "text": "The destination code provided in the shipping label is US, and the serial number is 744. However, it seems that the serial number itself does not contain any additional relevant information. If you need to identify the destination region based on the serial number alone, it may not have a specific mapping to a particular city",
+     "output_tokens": 64,
+     "truncated": true,
+     "accepted": 40,
+     "examined": 59,
+     "target_passes": 24
+    },
+    {
+     "path": "target-only",
+     "text": "The destination code provided in the shipping label is US. Therefore, the output of the destination code is US.<|im_end|>",
+     "output_tokens": 23,
+     "truncated": false,
+     "accepted": 0,
+     "examined": 0,
+     "target_passes": 23
+    },
+    {
+     "path": "speculative, draft off_6304, gamma 4",
+     "text": "The destination code in this context is US, which stands for \"United States.\"<|im_end|>",
+     "output_tokens": 17,
+     "truncated": false,
+     "accepted": 11,
+     "examined": 17,
+     "target_passes": 7
+    },
+    {
+     "path": "speculative, draft on_6304, gamma 4",
+     "text": "The destination code for shipping labeled \"US, serial 744\" is US.<|im_end|>",
+     "output_tokens": 19,
+     "truncated": false,
+     "accepted": 14,
+     "examined": 17,
+     "target_passes": 6
+    }
+   ]
+  },
+  {
+   "prompt_id": "SHORT-familiar-0027",
+   "workload": "familiar",
+   "prompt": "Read this report date: March 7, 2021. Return only the month.",
+   "gold": "March",
+   "cap": 64,
+   "continuations": [
+    {
+     "path": "speculative, draft on_6304, gamma 4",
+     "text": "March<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 2,
+     "examined": 2,
+     "target_passes": 1
+    },
+    {
+     "path": "speculative, draft off_6305, gamma 4",
+     "text": "March<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 2,
+     "examined": 2,
+     "target_passes": 1
+    },
+    {
+     "path": "speculative, draft on_6305, gamma 4",
+     "text": "March<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 2,
+     "examined": 2,
+     "target_passes": 1
+    },
+    {
+     "path": "target-only",
+     "text": "March<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 0,
+     "examined": 0,
+     "target_passes": 2
+    },
+    {
+     "path": "speculative, draft original, gamma 4",
+     "text": "March<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 2,
+     "examined": 2,
+     "target_passes": 1
+    },
+    {
+     "path": "speculative, draft off_6304, gamma 4",
+     "text": "March<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 2,
+     "examined": 2,
+     "target_passes": 1
+    }
+   ]
+  },
+  {
+   "prompt_id": "SHORT-shifted-0009",
+   "workload": "shifted",
+   "prompt": "Which month is encoded in the date-field: 2021-06-22? Answer with the full month name.",
+   "gold": "June",
+   "cap": 64,
+   "continuations": [
+    {
+     "path": "speculative, draft on_6305, gamma 4",
+     "text": "June<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 1,
+     "examined": 2,
+     "target_passes": 2
+    },
+    {
+     "path": "target-only",
+     "text": "June<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 0,
+     "examined": 0,
+     "target_passes": 2
+    },
+    {
+     "path": "speculative, draft original, gamma 4",
+     "text": "June<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 1,
+     "examined": 2,
+     "target_passes": 2
+    },
+    {
+     "path": "speculative, draft off_6304, gamma 4",
+     "text": "June<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 1,
+     "examined": 2,
+     "target_passes": 2
+    },
+    {
+     "path": "speculative, draft on_6304, gamma 4",
+     "text": "June<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 1,
+     "examined": 2,
+     "target_passes": 2
+    },
+    {
+     "path": "speculative, draft off_6305, gamma 4",
+     "text": "June<|im_end|>",
+     "output_tokens": 2,
+     "truncated": false,
+     "accepted": 1,
+     "examined": 2,
+     "target_passes": 2
+    }
+   ]
+  },
+  {
+   "prompt_id": "SHORT-shifted-0028",
+   "workload": "shifted",
+   "prompt": "JSON line {\"count\": 3394, \"batch\": 900}. Give count as digits, nothing else.",
+   "gold": "3394",
+   "cap": 64,
+   "continuations": [
+    {
+     "path": "speculative, draft off_6305, gamma 4",
+     "text": "3394<|im_end|>",
+     "output_tokens": 5,
+     "truncated": false,
+     "accepted": 4,
+     "examined": 4,
+     "target_passes": 1
+    },
+    {
+     "path": "speculative, draft on_6305, gamma 4",
+     "text": "3394<|im_end|>",
+     "output_tokens": 5,
+     "truncated": false,
+     "accepted": 4,
+     "examined": 4,
+     "target_passes": 1
+    },
+    {
+     "path": "target-only",
+     "text": "3394<|im_end|>",
+     "output_tokens": 5,
+     "truncated": false,
+     "accepted": 0,
+     "examined": 0,
+     "target_passes": 5
+    },
+    {
+     "path": "speculative, draft original, gamma 4",
+     "text": "3394<|im_end|>",
+     "output_tokens": 5,
+     "truncated": false,
+     "accepted": 4,
+     "examined": 4,
+     "target_passes": 1
+    },
+    {
+     "path": "speculative, draft off_6304, gamma 4",
+     "text": "3394<|im_end|>",
+     "output_tokens": 5,
+     "truncated": false,
+     "accepted": 4,
+     "examined": 4,
+     "target_passes": 1
+    },
+    {
+     "path": "speculative, draft on_6304, gamma 4",
+     "text": "3394<|im_end|>",
+     "output_tokens": 5,
+     "truncated": false,
+     "accepted": 4,
+     "examined": 4,
+     "target_passes": 1
+    }
+   ]
+  }
+ ]
+}

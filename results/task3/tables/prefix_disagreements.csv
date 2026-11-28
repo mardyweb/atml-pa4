@@ -1,0 +1,19 @@
+prompt_id,workload,position,prefix_tail,target_top,a_distilled_draft_matches_target,original_top,original_tv,off_6304_top,off_6304_tv,on_6304_top,on_6304_tv,off_6305_top,off_6305_tv,on_6305_top,on_6305_tv
+SHORT-familiar-0011,familiar,8,The destination code for the shipping label,' is',True,"' ""'",0.887,' is',0.088,' is',0.035,' is',0.124,' is',0.087
+SHORT-familiar-0026,familiar,82," Otherwise, the destination code shipping label you provided is:
+
+**",'Destination',True,'AU',0.77,'Destination',0.404,'AU',0.747,'AU',0.64,'Destination',0.242
+SHORT-shifted-0014,shifted,10,To extract the two-letter country code (country,'_code',True,' code',0.752,'_code',0.228,'_code',0.095,' code',0.432,'_code',0.178
+SHORT-familiar-0020,familiar,9,"The destination code provided is PK, and",' the',True,' there',0.75,' the',0.023,' the',0.115,' the',0.028,' the',0.065
+SHORT-familiar-0019,familiar,1,,'The',True,'To',0.748,'The',0.041,'The',0.063,'The',0.041,'The',0.067
+SHORT-familiar-0026,familiar,77," provide more relevant details. Otherwise, the destination code shipping label",' is',True,' AU',0.745,' is',0.391,' is',0.443,' is',0.314,' is',0.377
+SHORT-shifted-0014,shifted,1,,'The',False,'AU',0.95,'AU',0.954,'AU',0.902,'AU',0.912,'AU',0.926
+GSM8K-0036,math,104," to Donald. Dean gives Donald 10 marbles.
+
+",'Now',False,'\\',0.932,'\\',0.899,'\\',0.927,'\\',0.924,'\\',0.933
+GSM8K-0058,math,96,"2 = 24 \) dollars.
+   - There",' is',False,' are',0.916,' are',0.907,' are',0.907,' are',0.902,' are',0.906
+GSM8K-0033,math,41,".
+2. Subtract this total from the amount given by the",' customer',False,' seller',0.898,' seller',0.882,' seller',0.845,' seller',0.9,' seller',0.865
+GSM8K-0023,math,26, 161 cookies. Max has 161,' -',False,' +',0.872,' +',0.785,' +',0.698,' +',0.795,' +',0.708
+GSM8K-0023,math,59, 149 + 161 = 3,'7',False,'8',0.86,'8',0.652,'8',0.858,'8',0.674,'8',0.864

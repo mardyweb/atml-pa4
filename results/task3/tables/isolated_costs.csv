@@ -1,0 +1,4 @@
+context_tokens,target_step_ms,draft_step_ms,c,target_prefill_ms,draft_prefill_ms,verify_gamma2_ms,v_gamma2,verify_gamma4_ms,v_gamma4,repetitions
+64,32.345,26.817,0.829,37.231,31.965,38.611,1.194,39.379,1.217,20
+256,32.826,26.573,0.81,36.599,30.717,38.56,1.175,40.816,1.243,20
+512,32.296,26.649,0.825,80.12,29.564,37.532,1.162,38.065,1.179,20

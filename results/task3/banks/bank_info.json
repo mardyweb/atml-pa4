@@ -1,0 +1,17 @@
+{
+ "source_of_teacher_and_draft_banks": "built by this notebook (the course script failed with: ValueError: The following `model_kwargs` are not used by the model: ['generator'] (note: typos in the generate arguments will also show up in this list))",
+ "sizes": {
+  "teacher": {
+   "prompts": 120,
+   "positions": 3696
+  },
+  "original_draft": {
+   "prompts": 120,
+   "positions": 3625
+  },
+  "exact_spec_original_gamma4": {
+   "prompts": 120,
+   "positions": 3422
+  }
+ }
+}

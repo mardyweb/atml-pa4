@@ -1,0 +1,4 @@
+bank,prompts,mean_response_tokens,ended_before_cap,tokens_scored,target_nll_minus_entropy_per_token,gap_ci_low,gap_ci_high,consistent_with_target_law,expected_acceptance_original_draft
+teacher,120,104.3667,0.625,12524,0.004,-0.0109,0.0193,True,0.8691
+original_draft,120,106.2,0.575,12744,0.1992,0.1659,0.2373,False,0.8535
+exact_spec_original_gamma4,120,98.3583,0.6083,11803,0.0066,-0.0074,0.0204,True,0.8788

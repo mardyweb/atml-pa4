@@ -1,0 +1,8 @@
+test,sampler,gamma,length,residual,trials,categories,min_expected_count,chi2,dof,p_value,accepted_per_proposed,bonus_rounds,residual_rounds,rejected_at_0.01
+"required: gamma 2, length 3",speculative,2,3,positive,100000,27,1524.1307,39.90068,26,0.0399,0.82328,100000,28741,False
+negative control: residual replaced by p,speculative,2,3,target,100000,27,1524.1307,8929.40204,26,0.0,0.82266,100000,28863,True
+one-token rounds (gamma 1),speculative,1,3,positive,50000,27,762.06535,24.71699,26,0.53504,0.90763,95838,5003,False
+final-token truncation (gamma 4 > length),speculative,4,3,positive,50000,27,762.06535,34.15643,26,0.13113,0.82417,50000,14289,False
+"longer proposals (gamma 3, length 4)",speculative,3,4,positive,50000,81,178.70663,78.49529,80,0.52667,0.73362,50000,26305,False
+target-only reference sampler,target,0,3,positive,50000,27,762.06535,33.63919,26,0.14435,0.0,0,0,False
+"EOS toy (stop at EOS, gamma 2)",speculative,2,3,positive,50000,40,286.76761,22.159,39,0.9862,0.81436,36051,17165,False

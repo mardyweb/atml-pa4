@@ -1,0 +1,3 @@
+execution,draft_pass_ms,tokens_per_s,accepted_per_examined,runs,draft,gamma,merge_seconds,max_abs_logit_diff,mean_abs_logit_diff,max_tv,argmax_agreement,prompts
+merged,28.54854,25.44422,0.87966,24,off_6304,4,0.97883,0.05078,0.00697,0.00272,1.0,8
+unmerged,42.78697,18.66741,0.87966,24,off_6304,4,0.97883,0.05078,0.00697,0.00272,1.0,8

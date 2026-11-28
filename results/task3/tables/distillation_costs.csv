@@ -1,0 +1,5 @@
+run,method,seed,optimizer_updates,skipped_updates,scored_math,scored_short,presentations_math,presentations_short,mean_len_math,mean_len_short,teacher_rollout_s,student_rollout_s,teacher_scoring_s,student_update_s,merge_s,total_s,peak_gpu_mb,final_kl_per_token
+off_6304,off-policy,6304,157,0,30000,10000,167,667,179.88,15.006,292.931,0.0,33.168,125.731,0.979,452.927,4943.674,0.102
+on_6304,on-policy,6304,157,1,30000,10000,166,649,181.289,15.438,0.0,1724.559,36.112,122.659,0.976,1884.416,4944.213,0.182
+off_6305,off-policy,6305,157,0,30000,10000,169,687,178.225,14.557,292.931,0.0,33.679,126.31,0.848,453.878,4943.237,0.115
+on_6305,on-policy,6305,157,1,30000,10000,169,676,177.852,14.794,0.0,1712.221,36.955,125.62,0.824,1875.734,4943.674,0.199

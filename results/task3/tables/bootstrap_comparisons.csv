@@ -1,0 +1,32 @@
+comparison,quantity,scope,estimate,ci_low,ci_high,prompts
+off_6304 minus original,expected acceptance (1 - TV),"bank teacher, positions 1-64",0.0088,0.0038,0.015,120
+on_6304 minus original,expected acceptance (1 - TV),"bank teacher, positions 1-64",0.004,-0.0005,0.0096,120
+off_6305 minus original,expected acceptance (1 - TV),"bank teacher, positions 1-64",0.0108,0.0059,0.0168,120
+on_6305 minus original,expected acceptance (1 - TV),"bank teacher, positions 1-64",0.004,-0.0006,0.0099,120
+off_6304 minus original,expected acceptance (1 - TV),"bank original_draft, positions 1-64",0.0061,0.0024,0.0101,120
+on_6304 minus original,expected acceptance (1 - TV),"bank original_draft, positions 1-64",0.0052,0.0012,0.0098,120
+off_6305 minus original,expected acceptance (1 - TV),"bank original_draft, positions 1-64",0.0076,0.0039,0.0117,120
+on_6305 minus original,expected acceptance (1 - TV),"bank original_draft, positions 1-64",0.0065,0.0023,0.0112,120
+off_6304 minus original,expected acceptance (1 - TV),"bank exact_spec_original_gamma4, positions 1-64",0.0078,0.0033,0.0132,120
+on_6304 minus original,expected acceptance (1 - TV),"bank exact_spec_original_gamma4, positions 1-64",0.0046,0.0002,0.01,120
+off_6305 minus original,expected acceptance (1 - TV),"bank exact_spec_original_gamma4, positions 1-64",0.0084,0.0043,0.0136,120
+on_6305 minus original,expected acceptance (1 - TV),"bank exact_spec_original_gamma4, positions 1-64",0.0019,-0.0026,0.0071,120
+exact speculative bank minus teacher bank,mean response tokens,"same prompts, positions 1-64",-6.0083,-13.6846,1.8594,120
+exact speculative bank minus teacher bank,target NLL minus entropy of sampled tokens,"same prompts, positions 1-64",0.0025,-0.0178,0.0229,120
+exact speculative bank minus teacher bank,expected acceptance of the original draft,"same prompts, positions 1-64",0.0097,-0.0019,0.0209,120
+off_6304 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 2",0.0027,-0.0111,0.0168,120
+off_6304 minus original,accepted / examined proposals,"primary benchmark, gamma 2",0.0131,-0.0019,0.029,120
+on_6304 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 2",0.0049,-0.0056,0.017,120
+on_6304 minus original,accepted / examined proposals,"primary benchmark, gamma 2",0.0118,-0.0014,0.0257,120
+off_6305 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 2",0.0135,0.004,0.0244,120
+off_6305 minus original,accepted / examined proposals,"primary benchmark, gamma 2",0.02,0.0088,0.0327,120
+on_6305 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 2",-0.0039,-0.0163,0.0089,120
+on_6305 minus original,accepted / examined proposals,"primary benchmark, gamma 2",0.0027,-0.0115,0.0173,120
+off_6304 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 4",0.0131,-0.0079,0.0336,120
+off_6304 minus original,accepted / examined proposals,"primary benchmark, gamma 4",0.0095,-0.0032,0.0221,120
+on_6304 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 4",0.0159,-0.0032,0.0352,120
+on_6304 minus original,accepted / examined proposals,"primary benchmark, gamma 4",0.0113,-0.0011,0.0233,120
+off_6305 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 4",0.0223,0.0026,0.043,120
+off_6305 minus original,accepted / examined proposals,"primary benchmark, gamma 4",0.0166,0.0042,0.029,120
+on_6305 minus original,decode throughput ratio to target-only,"primary benchmark, gamma 4",0.001,-0.0197,0.0214,120
+on_6305 minus original,accepted / examined proposals,"primary benchmark, gamma 4",0.0019,-0.0116,0.0152,120

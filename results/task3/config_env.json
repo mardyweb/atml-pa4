@@ -1,0 +1,110 @@
+{
+  "config": {
+    "target": "Qwen/Qwen2.5-1.5B-Instruct",
+    "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+    "gammas": [
+      2,
+      4
+    ],
+    "reps": 2,
+    "speed_cap": 64,
+    "quality_cap": {
+      "math": 512,
+      "short": 32
+    },
+    "fixed64_prompts": 24,
+    "bank_cap": 192,
+    "bank_bins": [
+      [
+        1,
+        16,
+        8
+      ],
+      [
+        17,
+        32,
+        8
+      ],
+      [
+        33,
+        64,
+        16
+      ],
+      [
+        65,
+        192,
+        16
+      ]
+    ],
+    "train_seeds": [
+      6304,
+      6305
+    ],
+    "methods": [
+      "off",
+      "on"
+    ],
+    "quota": {
+      "math": 30000,
+      "short": 10000
+    },
+    "train_cap": {
+      "math": 192,
+      "short": 32
+    },
+    "update_tokens": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "toy_trials": 100000,
+    "cost_lengths": [
+      64,
+      256,
+      512
+    ],
+    "cost_reps": 20,
+    "warmup": 3,
+    "bootstrap": 2000,
+    "gen_batch": 16,
+    "quality_batch": 20,
+    "n_disagreements": 12,
+    "n_cases": 6,
+    "unmerged_run": "off_6304",
+    "prompt_format": "Qwen chat template, default system prompt, one user turn holding the raw question or instruction, add_generation_prompt=True (same format as the course prefix-bank script)",
+    "eos_rule": "stop at any EOS id of the target generation config; the EOS token is emitted and counted as an output token",
+    "sampling": "softmax of the float32 logits at temperature 1; no top-k, no top-p, no repetition penalty",
+    "schedule": "per training seed one fixed permutation per category, cycled; the next presentation comes from the category with the smaller used fraction of its token quota (ties: mathematics); same rule for both methods",
+    "pool": "one frozen teacher response per training prompt (800), reused when a category is exhausted",
+    "lora_init": "A: Kaiming uniform (a=sqrt(5)) from the training seed, B: zeros; identical start for both methods of a seed",
+    "benchmark_design": "per repetition and prompt every draft runs gamma_a, target-only, gamma_b back to back; the gamma order and the draft order alternate; all three runs of a block share one sampling seed",
+    "cost_model_inputs": "c and v_gamma from the isolated warm measurements at the context length nearest the benchmark median; alpha = accepted / examined proposals of the primary benchmark"
+  },
+  "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "huggingface_hub": "0.36.2",
+    "python": "3.13.16",
+    "device": "Tesla T4",
+    "precision": "torch.float16",
+    "attention_backend": "sdpa",
+    "seed": 6304,
+    "source_revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  }
+}

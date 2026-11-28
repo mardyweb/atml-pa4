@@ -1,0 +1,16 @@
+draft,path,first_call_s,second_call_s
+original,target-only,0.5659,0.556
+original,speculative gamma 2,0.757,1.222
+original,speculative gamma 4,0.8837,0.8269
+off_6304,target-only,0.552,0.5438
+off_6304,speculative gamma 2,0.6322,0.6273
+off_6304,speculative gamma 4,0.5358,0.5398
+on_6304,target-only,0.5375,0.5554
+on_6304,speculative gamma 2,0.6344,0.63
+on_6304,speculative gamma 4,0.6273,0.6265
+off_6305,target-only,0.5548,0.5463
+off_6305,speculative gamma 2,0.6359,0.6596
+off_6305,speculative gamma 4,0.6612,0.646
+on_6305,target-only,0.5713,0.5578
+on_6305,speculative gamma 2,0.6386,0.6284
+on_6305,speculative gamma 4,0.5463,0.5359

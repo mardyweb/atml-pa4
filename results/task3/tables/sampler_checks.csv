@@ -1,0 +1,13 @@
+check,value,passed,note
+"fully accepted rounds and bonus token (draft = target, gamma 2, 5 tokens)","rounds 2, accepted 3/3, bonus 2",True,
+every proposal rejected (disjoint supports): one residual token per round,"rounds 6, accepted 0, tokens [0, 0, 0, 0, 0, 0]",True,
+accepted EOS proposal ends the sequence without a bonus token,"tokens [0, 4], proposed 2, bonus 0",True,
+EOS ignored when stop_on_eos is off (fixed-length timing mode),6 tokens,True,
+"cache rollback: caches equal a prefix of the returned sequence (300 runs, gamma 1 to 5)",all equal,True,
+"target: split-prefill equivalence (max logit diff, max TV)","0.2031, 0.01168",True,
+"target: cache positions after rollback match a fresh pass (max logit diff, max TV)","0.0547, 0.00052",True,
+"draft: split-prefill equivalence (max logit diff, max TV)","0.1250, 0.01802",True,
+"draft: cache positions after rollback match a fresh pass (max logit diff, max TV)","0.0625, 0.00078",True,
+"real models: target log-probs along sampled trajectories equal a clean full pass (max abs diff, nats)",0.0176,True,"speculative (gamma 4) and target-only, 3 prompts, 48 tokens"
+real models: target used as its own draft is accepted (accepted / proposed),32/32,True,not exactly 1 only through FP16 round-off between 1-token and multi-token passes
+"padding: left-padded batch equals single-sequence logits (max logit diff, max TV)","0.0625, 0.00250",True,

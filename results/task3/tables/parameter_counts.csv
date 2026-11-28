@@ -1,0 +1,4 @@
+model,parameters,trainable
+target Qwen/Qwen2.5-1.5B-Instruct,1543714304,0
+draft Qwen/Qwen2.5-0.5B-Instruct,494032768,0
+"LoRA adapter (r=8, alpha=16, q/k/v/o of every layer)",1081344,1081344

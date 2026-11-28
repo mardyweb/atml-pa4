@@ -1,0 +1,13 @@
+evaluation,workload,path,runs,ended_by_eos,truncated_at_cap,mean_output_tokens
+"speed benchmark, cap 64",math,speculative gamma 2,600,0.0033,0.9967,63.95
+"speed benchmark, cap 64",math,target-only,600,0.0,1.0,64.0
+"speed benchmark, cap 64",math,speculative gamma 4,600,0.0067,0.9933,63.8067
+"speed benchmark, cap 64",familiar,speculative gamma 2,300,0.88,0.12,23.06
+"speed benchmark, cap 64",familiar,target-only,300,0.9167,0.0833,20.6
+"speed benchmark, cap 64",familiar,speculative gamma 4,300,0.92,0.08,19.56
+"speed benchmark, cap 64",shifted,speculative gamma 2,300,0.9367,0.0633,10.4067
+"speed benchmark, cap 64",shifted,target-only,300,0.9167,0.0833,11.9167
+"speed benchmark, cap 64",shifted,speculative gamma 4,300,0.9367,0.0633,10.5567
+"answer quality, caps {'math': 512, 'short': 32}",math,"standalone sampling, all models",720,0.8431,0.1569,312.3597
+"answer quality, caps {'math': 512, 'short': 32}",familiar,"standalone sampling, all models",360,0.6944,0.3056,15.9861
+"answer quality, caps {'math': 512, 'short': 32}",shifted,"standalone sampling, all models",360,0.975,0.025,5.0778
