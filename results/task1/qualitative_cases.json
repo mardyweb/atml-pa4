@@ -1,0 +1,344 @@
+[
+ {
+  "kind": "all_correct",
+  "order": 3,
+  "source_row": 12,
+  "query": "Sharpening knives: He then takes the knife and sharpens it against the wood piece. He then notices a little black and green poisonous frog sitting next to him. The frog",
+  "choices": [
+   "eventually gets to get up and marches out of the room waving its body about.",
+   "then starts to get up from the chair and begins walking towards the camera.",
+   "then escapes and jumps away.",
+   "is acting crazy and attacking him while he is cooking."
+  ],
+  "gold": 2,
+  "scores": {
+   "fp16": [
+    -61.262,
+    -42.229,
+    -18.383,
+    -38.547
+   ],
+   "magnitude_50": [
+    -94.925,
+    -64.156,
+    -32.651,
+    -55.001
+   ],
+   "wanda_50": [
+    -66.015,
+    -47.204,
+    -17.449,
+    -36.706
+   ],
+   "owl_50": [
+    -64.846,
+    -46.11,
+    -18.801,
+    -38.016
+   ],
+   "rtn_int3": [
+    -76.901,
+    -54.692,
+    -29.379,
+    -39.668
+   ],
+   "awq_int3": [
+    -72.309,
+    -48.092,
+    -18.949,
+    -40.813
+   ],
+   "mixed_int3": [
+    -72.309,
+    -48.092,
+    -18.949,
+    -40.813
+   ]
+  }
+ },
+ {
+  "kind": "all_correct",
+  "order": 5,
+  "source_row": 20,
+  "query": "Sharpening knives: A woman is reading a newspaper nearby while he speaks to her and shows her something in his hand. The man sharpens his knives using an electric tool. He",
+  "choices": [
+   "sharpens and cuts something on a knife board using an electric tool.",
+   "then continues cutting his onion.",
+   "travels with his knife under the table and uses it also in his shoe.",
+   "then shows her a spare knife that he has also used on a knife sharpener and drills into a side of the table."
+  ],
+  "gold": 1,
+  "scores": {
+   "fp16": [
+    -39.163,
+    -25.265,
+    -58.6,
+    -77.965
+   ],
+   "magnitude_50": [
+    -38.975,
+    -36.152,
+    -58.263,
+    -91.505
+   ],
+   "wanda_50": [
+    -34.634,
+    -22.987,
+    -57.493,
+    -76.947
+   ],
+   "owl_50": [
+    -34.874,
+    -23.023,
+    -56.306,
+    -77.548
+   ],
+   "rtn_int3": [
+    -45.899,
+    -25.755,
+    -63.337,
+    -91.467
+   ],
+   "awq_int3": [
+    -41.578,
+    -25.929,
+    -66.773,
+    -80.011
+   ],
+   "mixed_int3": [
+    -41.578,
+    -25.929,
+    -66.773,
+    -80.011
+   ]
+  }
+ },
+ {
+  "kind": "fp16_right_some_compressed_wrong",
+  "order": 16,
+  "source_row": 87,
+  "query": "Clean and jerk: A man in a blue shirt and shorts lifts a large weight over his head. Another man is filming it. The same man comes back and lifts the weight over his head again. He",
+  "choices": [
+   "drops it on the ground and walks away.",
+   "again lifts the weight over his head.",
+   "drops it and runs towards the camera.",
+   "drops it onto the floor where it gets stuck."
+  ],
+  "gold": 0,
+  "scores": {
+   "fp16": [
+    -12.14,
+    -13.052,
+    -16.658,
+    -26.868
+   ],
+   "magnitude_50": [
+    -31.953,
+    -18.997,
+    -34.552,
+    -46.712
+   ],
+   "wanda_50": [
+    -14.964,
+    -10.244,
+    -18.333,
+    -30.362
+   ],
+   "owl_50": [
+    -16.15,
+    -10.698,
+    -19.433,
+    -29.465
+   ],
+   "rtn_int3": [
+    -15.274,
+    -14.414,
+    -20.636,
+    -25.486
+   ],
+   "awq_int3": [
+    -16.109,
+    -13.999,
+    -21.005,
+    -32.315
+   ],
+   "mixed_int3": [
+    -16.109,
+    -13.999,
+    -21.005,
+    -32.315
+   ]
+  }
+ },
+ {
+  "kind": "fp16_right_some_compressed_wrong",
+  "order": 18,
+  "source_row": 93,
+  "query": "Sharpening knives: A woman wearing a tan apron is holding a knife and talking. She then shows an appliance on the table and tilts it upwards. She",
+  "choices": [
+   "turns a dial on the appliance and sets it back down.",
+   "continues sliding the blade over the appliance.",
+   "takes a quarter of an inch of the device and holds it against a piece of cake.",
+   "removes a lemon from a jar and places it into a pot."
+  ],
+  "gold": 0,
+  "scores": {
+   "fp16": [
+    -24.949,
+    -25.009,
+    -53.026,
+    -30.942
+   ],
+   "magnitude_50": [
+    -46.248,
+    -37.507,
+    -63.52,
+    -45.716
+   ],
+   "wanda_50": [
+    -28.246,
+    -26.708,
+    -52.76,
+    -30.826
+   ],
+   "owl_50": [
+    -28.17,
+    -24.572,
+    -51.251,
+    -30.243
+   ],
+   "rtn_int3": [
+    -38.394,
+    -29.931,
+    -60.332,
+    -39.799
+   ],
+   "awq_int3": [
+    -31.345,
+    -30.434,
+    -57.278,
+    -34.562
+   ],
+   "mixed_int3": [
+    -31.345,
+    -30.434,
+    -57.278,
+    -34.562
+   ]
+  }
+ },
+ {
+  "kind": "fp16_wrong_some_compressed_right",
+  "order": 4,
+  "source_row": 13,
+  "query": "Sharpening knives: He then notices a little black and green poisonous frog sitting next to him. The frog then escapes and jumps away. He",
+  "choices": [
+   "sits and hugs another man and also adjusts his camera.",
+   "then sits there staring at his text machine as if he has actually been given a gift from god.",
+   "explains how the frog secretes a poisonous fluid that can be extremely harmful.",
+   "takes the frog on his hand and tickles the back of it."
+  ],
+  "gold": 2,
+  "scores": {
+   "fp16": [
+    -54.632,
+    -81.775,
+    -44.123,
+    -39.521
+   ],
+   "magnitude_50": [
+    -66.785,
+    -102.623,
+    -67.071,
+    -48.13
+   ],
+   "wanda_50": [
+    -56.416,
+    -83.443,
+    -41.314,
+    -42.121
+   ],
+   "owl_50": [
+    -56.005,
+    -84.047,
+    -41.907,
+    -40.597
+   ],
+   "rtn_int3": [
+    -74.823,
+    -166.814,
+    -83.887,
+    -64.273
+   ],
+   "awq_int3": [
+    -55.281,
+    -86.573,
+    -53.95,
+    -41.324
+   ],
+   "mixed_int3": [
+    -55.281,
+    -86.573,
+    -53.95,
+    -41.324
+   ]
+  }
+ },
+ {
+  "kind": "fp16_wrong_some_compressed_right",
+  "order": 11,
+  "source_row": 61,
+  "query": "Playing harmonica: The camera pans to show a man playing a harmonica while sitting on a log beside a river. A woman walks near the train tracks while a train drives by. The woman",
+  "choices": [
+   "continues just playing with the tunes she made.",
+   "sees the harmonica playing man in the distance.",
+   "taps a horn intermittently as the camera pans right.",
+   "plays a song on her harmonica while walking away from the train."
+  ],
+  "gold": 1,
+  "scores": {
+   "fp16": [
+    -45.873,
+    -20.576,
+    -39.916,
+    -17.43
+   ],
+   "magnitude_50": [
+    -54.657,
+    -38.636,
+    -56.467,
+    -45.843
+   ],
+   "wanda_50": [
+    -46.336,
+    -22.673,
+    -46.686,
+    -20.476
+   ],
+   "owl_50": [
+    -46.448,
+    -24.659,
+    -43.615,
+    -20.017
+   ],
+   "rtn_int3": [
+    -42.559,
+    -22.658,
+    -40.992,
+    -25.89
+   ],
+   "awq_int3": [
+    -40.131,
+    -21.805,
+    -38.953,
+    -24.77
+   ],
+   "mixed_int3": [
+    -40.131,
+    -21.805,
+    -38.953,
+    -24.77
+   ]
+  }
+ }
+]

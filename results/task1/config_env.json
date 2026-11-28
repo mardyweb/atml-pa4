@@ -1,0 +1,112 @@
+{
+  "config": {
+    "seed": 6304,
+    "model": "Qwen/Qwen2.5-1.5B",
+    "precision": "torch.float16",
+    "attention": "sdpa",
+    "projections": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "n_calib": 128,
+    "n_dev": 32,
+    "eval_tokens": 50000,
+    "n_hs_full": 2000,
+    "n_hs_diag": 512,
+    "prune_sparsities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "p3_sparsities": [
+      0.5,
+      0.75
+    ],
+    "p3_bounds": [
+      0.1,
+      0.85
+    ],
+    "p3_unit": "block",
+    "owl_M": [
+      3,
+      5,
+      10
+    ],
+    "owl_lambda": [
+      0.02,
+      0.05,
+      0.08
+    ],
+    "p3_selection": "lowest dev NLL over the fixed (M, lambda) grid",
+    "quant_bits": [
+      8,
+      4,
+      3
+    ],
+    "q3_bits": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "q3_unit": "block",
+    "group_size": 128,
+    "quantizer": "asymmetric min/max per group of 128 input columns per output row; q = clip(round(w/s) + z, 0, 2^b - 1); round half to even; s = (wmax - wmin) / (2^b - 1), stored as FP16 after a 2^-10 upward nudge so the range stays covered; uint8 zero-point per group; no padding (in_features divisible by 128); codes bit-packed row-major, LSB first, zero-padded to a whole byte per matrix",
+    "awq_alpha": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "q3_sensitivity": "KL(dense || model with one block quantized) on calibration tokens",
+    "kl_stride": 4,
+    "probe_nseq": 128,
+    "q3_allocation": "exact dynamic program minimizing summed KL under the packed-byte budget",
+    "hellaswag": "lm-evaluation-harness hellaswag v1.0 conventions: query = preprocess(activity_label + ': ' + ctx_a + ' ' + ctx_b.capitalize()); continuation = ' ' + preprocess(ending); acc_norm divides by the ending length in characters",
+    "calib_bs": 16,
+    "eval_bs": 16,
+    "hs_bs": 64,
+    "timing_reps": 5,
+    "timing_warmup": 2,
+    "decode_tokens": 64,
+    "bootstrap": 5000
+  },
+  "env": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "tokenizer": "Qwen2TokenizerFast",
+    "source_revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "huggingface_hub": "0.36.2",
+    "python": "3.13.16",
+    "device": "Tesla T4",
+    "precision": "torch.float16",
+    "attention_backend": "sdpa",
+    "tied_embeddings": true,
+    "sdpa_kernels": {
+      "flash": true,
+      "mem_efficient": true,
+      "math": true
+    }
+  }
+}

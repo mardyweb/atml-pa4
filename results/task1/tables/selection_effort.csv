@@ -1,0 +1,3 @@
+method,runs,seconds
+P3 OWL (dev-set grid search),18,534.328913154
+Q3 KL probe (isolated blocks),112,816.668847605998
