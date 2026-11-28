@@ -1,0 +1,92 @@
+[
+ {
+  "K": 4,
+  "regime": "far",
+  "sequences": 1024,
+  "queries": 4096,
+  "min_distance": 128,
+  "max_distance": 250,
+  "distinct_distances": 123,
+  "share_not_divisible_by_4": 0.7451171875
+ },
+ {
+  "K": 4,
+  "regime": "mixed",
+  "sequences": 1024,
+  "queries": 4096,
+  "min_distance": 3,
+  "max_distance": 250,
+  "distinct_distances": 248,
+  "share_not_divisible_by_4": 0.746337890625
+ },
+ {
+  "K": 4,
+  "regime": "near",
+  "sequences": 1024,
+  "queries": 4096,
+  "min_distance": 3,
+  "max_distance": 63,
+  "distinct_distances": 61,
+  "share_not_divisible_by_4": 0.755859375
+ },
+ {
+  "K": 8,
+  "regime": "far",
+  "sequences": 1024,
+  "queries": 8192,
+  "min_distance": 128,
+  "max_distance": 250,
+  "distinct_distances": 123,
+  "share_not_divisible_by_4": 0.745361328125
+ },
+ {
+  "K": 8,
+  "regime": "mixed",
+  "sequences": 1024,
+  "queries": 8192,
+  "min_distance": 3,
+  "max_distance": 250,
+  "distinct_distances": 248,
+  "share_not_divisible_by_4": 0.7486572265625
+ },
+ {
+  "K": 8,
+  "regime": "near",
+  "sequences": 1024,
+  "queries": 8192,
+  "min_distance": 3,
+  "max_distance": 63,
+  "distinct_distances": 61,
+  "share_not_divisible_by_4": 0.7630615234375
+ },
+ {
+  "K": 16,
+  "regime": "far",
+  "sequences": 1024,
+  "queries": 16384,
+  "min_distance": 128,
+  "max_distance": 250,
+  "distinct_distances": 123,
+  "share_not_divisible_by_4": 0.744140625
+ },
+ {
+  "K": 16,
+  "regime": "mixed",
+  "sequences": 1024,
+  "queries": 16384,
+  "min_distance": 3,
+  "max_distance": 250,
+  "distinct_distances": 248,
+  "share_not_divisible_by_4": 0.75244140625
+ },
+ {
+  "K": 16,
+  "regime": "near",
+  "sequences": 1024,
+  "queries": 16384,
+  "min_distance": 3,
+  "max_distance": 63,
+  "distinct_distances": 61,
+  "share_not_divisible_by_4": 0.76220703125
+ }
+]

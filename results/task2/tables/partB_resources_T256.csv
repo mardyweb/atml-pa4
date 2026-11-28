@@ -1,0 +1,6 @@
+kind,params,pairs_per_layer,mean_candidates_per_query,max_reach_two_layers,state_bytes_per_layer,state_note,mean_train_seconds
+dense,429824,131584,128.5,255,262144,keys and values of every past token,29.11625384200003
+window,429824,57472,56.125,126,65536,keys and values of the last W tokens,29.837675541916667
+dilated,429824,45376,44.3125,504,162304,"last W tokens (local heads), last 253 tokens (dilated heads)",30.97425465300004
+linear,429824,1024,,unbounded (running state),16896,S (F x D) and z (F) per head; independent of T,43.84271604877775
+gated_linear,430856,1024,,unbounded (running state),16896,S (F x D) and z (F) per head; independent of T,45.64076732233343

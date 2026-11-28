@@ -1,0 +1,17 @@
+kind,T,batch,status,median_ms,std_ms,reps,peak_alloc_mb,dense_mask_mb,prefix_tensor_mb,implementation
+dense,256,2,ok,1.008759499882217,0.2856780626420707,10,49.794048,0.0,0.0,"SDPA with is_causal, no mask tensor"
+dense,1024,2,ok,1.0088374999668304,0.3444731080820266,10,59.10016,0.0,0.0,"SDPA with is_causal, no mask tensor"
+dense,4096,2,ok,3.309201499860137,0.1591264757556838,10,98.42176,0.0,0.0,"SDPA with is_causal, no mask tensor"
+dense,8192,2,ok,8.600591000003988,0.2545006707685258,10,150.85056,0.0,0.0,"SDPA with is_causal, no mask tensor"
+window,256,2,ok,1.1285130001397192,0.22341137694904906,10,49.531904,0.262144,0.0,SDPA with a dense boolean T x T mask
+window,1024,2,ok,1.1512500000208092,0.4021491840418224,10,75.091968,4.194304,0.0,SDPA with a dense boolean T x T mask
+window,4096,2,ok,5.642854499910754,0.18894257168849576,10,417.189888,67.108864,0.0,SDPA with a dense boolean T x T mask
+window,8192,2,ok,19.32435449998593,0.2700560724411622,10,1518.194688,268.435456,0.0,SDPA with a dense boolean T x T mask
+dilated,256,2,ok,1.1322860002564994,0.22171251862909325,10,317.96736,0.262144,0.0,SDPA with a dense boolean T x T mask per head
+dilated,1024,2,ok,1.1775954999393434,0.42133764366882087,10,75.091968,4.194304,0.0,SDPA with a dense boolean T x T mask per head
+dilated,4096,2,ok,5.637940500037075,0.1773442244599284,10,417.189888,67.108864,0.0,SDPA with a dense boolean T x T mask per head
+dilated,8192,2,ok,19.343615499792577,0.2530294741851343,10,1518.194688,268.435456,0.0,SDPA with a dense boolean T x T mask per head
+linear,256,2,ok,1.7780569999104046,0.33297893053025557,10,341.822464,0.0,8.388608,"prefix-sum tensor of all running states (B, H, T, F, D)"
+linear,1024,2,ok,2.5366074999055854,0.4230430534086619,10,155.569152,0.0,33.554432,"prefix-sum tensor of all running states (B, H, T, F, D)"
+linear,4096,2,ok,8.418001500103856,0.32071283799749706,10,484.297728,0.0,134.217728,"prefix-sum tensor of all running states (B, H, T, F, D)"
+linear,8192,2,ok,16.15605849997337,0.793068807252088,10,922.602496,0.0,268.435456,"prefix-sum tensor of all running states (B, H, T, F, D)"

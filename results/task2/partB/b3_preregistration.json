@@ -1,0 +1,7 @@
+{
+ "intervention": "selective updates to the linear-attention state: a learned per-head write gate g_t = sigmoid(w . x_t + b) scales phi(k_t) before it is added to the running state (S, z); w and b start at zero, so training starts from exactly the plain linear-attention function",
+ "baseline": "linear_K16_mixed",
+ "comparator": "linear_K16_mixed (same feature and state dimensions, so equal state bytes)",
+ "selection_rule": "one pre-specified configuration; no development-based selection; final checkpoint at the last update",
+ "prediction": "I expect gated linear attention to achieve higher final-test accuracy than plain linear attention (on far and mixed queries) at K=16. The gate can reduce how strongly irrelevant filler tokens are written into memory, reducing interference between stored key-value pairs."
+}

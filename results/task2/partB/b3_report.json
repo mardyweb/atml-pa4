@@ -1,0 +1,32 @@
+{
+ "intervention": "selective updates to the linear-attention state: a learned per-head write gate g_t = sigmoid(w . x_t + b) scales phi(k_t) before it is added to the running state (S, z); w and b start at zero, so training starts from exactly the plain linear-attention function",
+ "baseline": "linear_K16_mixed",
+ "comparator": "linear_K16_mixed (same feature and state dimensions, so equal state bytes)",
+ "selection_rule": "one pre-specified configuration; no development-based selection; final checkpoint at the last update",
+ "prediction": "I expect gated linear attention to achieve higher final-test accuracy than plain linear attention (on far and mixed queries) at K=16. The gate can reduce how strongly irrelevant filler tokens are written into memory, reducing interference between stored key-value pairs.",
+ "baseline_params": 429824,
+ "intervention_params": 430856,
+ "extra_params": 1032,
+ "state_floats_per_layer": 4224,
+ "state_bytes_per_layer_fp32": 16896,
+ "comparator_state_bytes_per_layer_fp32": 16896,
+ "extra_persistent_state_bytes": 0,
+ "state_matching": "identical feature and state dimensions, so no feature-dimension or precision adjustment is needed",
+ "paired_difference_by_seed": {
+  "near": {
+   "6304": 0.0020751953125,
+   "6305": -0.001220703125,
+   "6306": 0.003173828125
+  },
+  "far": {
+   "6304": 0.0025634765625,
+   "6305": -0.00469970703125,
+   "6306": 0.00164794921875
+  },
+  "mixed": {
+   "6304": -6.103515625e-05,
+   "6305": -0.00262451171875,
+   "6306": 0.00079345703125
+  }
+ }
+}

@@ -1,0 +1,21 @@
+case,dtype,impl,finite,value,meaning,status
+causality: perturb keys/values after t,fp32,dense,True,0.0,max change of outputs at positions <= t (must be 0),
+"extreme scores (Q, K x20)",fp32,dense,True,0.0,relative error vs dense FP32,ok
+rows with every key masked,fp32,dense,True,0.0,max |output| in masked rows (0 = returns zeros),ok
+causality: perturb keys/values after t,fp32,tiled,True,0.0,max change of outputs at positions <= t (must be 0),
+"extreme scores (Q, K x20)",fp32,tiled,True,1.385562922509908e-08,relative error vs dense FP32,ok
+rows with every key masked,fp32,tiled,True,0.0,max |output| in masked rows (0 = returns zeros),ok
+causality: perturb keys/values after t,fp32,sdpa,True,0.0,max change of outputs at positions <= t (must be 0),
+"extreme scores (Q, K x20)",fp32,sdpa,True,8.303076618930584e-06,relative error vs dense FP32,ok
+rows with every key masked,fp32,sdpa,True,0.0,max |output| in masked rows (0 = returns zeros),ok
+"extreme scores (Q, K x20)",fp32,"naive softmax, no max subtraction",False,0.4107551574707031,fraction of non-finite attention weights,
+causality: perturb keys/values after t,fp16,dense,True,0.0,max change of outputs at positions <= t (must be 0),
+"extreme scores (Q, K x20)",fp16,dense,True,0.010835109856527227,relative error vs dense FP32,ok
+rows with every key masked,fp16,dense,True,0.0,max |output| in masked rows (0 = returns zeros),ok
+causality: perturb keys/values after t,fp16,tiled,True,0.0,max change of outputs at positions <= t (must be 0),
+"extreme scores (Q, K x20)",fp16,tiled,True,0.010835683081874771,relative error vs dense FP32,ok
+rows with every key masked,fp16,tiled,True,0.0,max |output| in masked rows (0 = returns zeros),ok
+causality: perturb keys/values after t,fp16,sdpa,True,0.0,max change of outputs at positions <= t (must be 0),
+"extreme scores (Q, K x20)",fp16,sdpa,True,4.9223606626337026e-05,relative error vs dense FP32,ok
+rows with every key masked,fp16,sdpa,True,0.0,max |output| in masked rows (0 = returns zeros),ok
+"extreme scores (Q, K x20)",fp16,"naive softmax, no max subtraction",False,0.4883761405944824,fraction of non-finite attention weights,

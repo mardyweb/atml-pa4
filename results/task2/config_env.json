@@ -1,0 +1,217 @@
+{
+  "config": {
+    "seed": 6304,
+    "a_shape": {
+      "B": 2,
+      "H": 4,
+      "d": 64
+    },
+    "a_lengths": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "a_dtypes": [
+      "fp32",
+      "fp16"
+    ],
+    "a_reps": 10,
+    "a_warmup": 3,
+    "a_tile": 256,
+    "a_tile_sweep": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "a_tile_sweep_len": 2048,
+    "a_edge_len": 512,
+    "b_T": 256,
+    "b_vocab": 256,
+    "b_d": 128,
+    "b_heads": 4,
+    "b_layers": 2,
+    "b_mlp": 4,
+    "b_batch": 32,
+    "b_updates": 4500,
+    "b_lr": 0.0008,
+    "b_wd": 0.01,
+    "b_warmup": 200,
+    "b_final_lr": 0.15,
+    "b_clip": 1.0,
+    "b_eval_at": [
+      500,
+      1000,
+      1500,
+      2000,
+      3000,
+      4500
+    ],
+    "b_seeds": [
+      6304,
+      6305,
+      6306
+    ],
+    "b_window": 64,
+    "b_dilation": 4,
+    "b_dilated_max_offset": 252,
+    "b_log_every": 50,
+    "b_test_per_cell": 1024,
+    "b_gate": 0.9,
+    "b_betas": [
+      0.9,
+      0.999
+    ],
+    "b_head": "output head shares the token embedding matrix (init N(0, 1/d)); inputs scaled by sqrt(d)",
+    "b_bins": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        128
+      ],
+      [
+        128,
+        256
+      ]
+    ],
+    "b_sweep_T": [
+      256,
+      1024,
+      4096,
+      8192
+    ],
+    "b_sweep_batch": 2,
+    "b_sweep_reps": 10,
+    "b_runs": {
+      "dense_K4_mixed": [
+        "dense",
+        4,
+        "mixed"
+      ],
+      "dense_K8_mixed": [
+        "dense",
+        8,
+        "mixed"
+      ],
+      "dense_K16_mixed": [
+        "dense",
+        16,
+        "mixed"
+      ],
+      "dense_K16_near": [
+        "dense",
+        16,
+        "near"
+      ],
+      "window_K4_near": [
+        "window",
+        4,
+        "near"
+      ],
+      "window_K8_near": [
+        "window",
+        8,
+        "near"
+      ],
+      "window_K16_near": [
+        "window",
+        16,
+        "near"
+      ],
+      "window_K16_mixed": [
+        "window",
+        16,
+        "mixed"
+      ],
+      "linear_K4_mixed": [
+        "linear",
+        4,
+        "mixed"
+      ],
+      "linear_K8_mixed": [
+        "linear",
+        8,
+        "mixed"
+      ],
+      "linear_K16_mixed": [
+        "linear",
+        16,
+        "mixed"
+      ],
+      "dilated_K4_mixed": [
+        "dilated",
+        4,
+        "mixed"
+      ],
+      "dilated_K16_mixed": [
+        "dilated",
+        16,
+        "mixed"
+      ],
+      "gated_linear_K16_mixed": [
+        "gated_linear",
+        16,
+        "mixed"
+      ]
+    },
+    "b3": {
+      "intervention": "selective updates to the linear-attention state: a learned per-head write gate g_t = sigmoid(w . x_t + b) scales phi(k_t) before it is added to the running state (S, z); w and b start at zero, so training starts from exactly the plain linear-attention function",
+      "baseline": "linear_K16_mixed",
+      "comparator": "linear_K16_mixed (same feature and state dimensions, so equal state bytes)",
+      "selection_rule": "one pre-specified configuration; no development-based selection; final checkpoint at the last update",
+      "prediction": "I expect gated linear attention to achieve higher final-test accuracy than plain linear attention (on far and mixed queries) at K=16. The gate can reduce how strongly irrelevant filler tokens are written into memory, reducing interference between stored key-value pairs."
+    },
+    "c_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "c_group": 64,
+    "c_sink": 8,
+    "c_recent": 64,
+    "c_max_new": 16,
+    "c_bootstrap": 2000,
+    "c_bench_batches": [
+      1,
+      8
+    ],
+    "c_bench_reps": 10,
+    "c_bench_warmup": 3,
+    "c_validate_n": 6,
+    "c_qualitative_n": 6,
+    "c_retention": "one position set shared by all layers and heads; indices stored once as int32",
+    "c_tuning": "no retention parameter is tuned (8 sink and 64 recent positions are fixed), so no development prompts are used",
+    "c_scoring": "attention from every question-suffix token to the context, FP32 softmax, mean over heads, suffix tokens and layers",
+    "c_quantizer": "per group of 64: q = clip(round((x - offset) / scale), 0, 2^b - 1), x_hat = offset + scale * q; FP16 offset = group minimum, FP16 scale = (max - min) / (2^b - 1) nudged up by 2^-10; no integer zero-point; round half to even",
+    "c_prompt": "Qwen chat template, default system prompt, one user turn with user_text, add_generation_prompt=True; the context ends and the question suffix starts at the QUESTION_BEGIN marker",
+    "c_extractor": "first standalone five-digit number in the greedy continuation"
+  },
+  "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "huggingface_hub": "0.36.2",
+    "python": "3.13.16",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "source_revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "sdpa_flags": {
+      "flash": true,
+      "mem_efficient": true,
+      "math": true
+    }
+  }
+}

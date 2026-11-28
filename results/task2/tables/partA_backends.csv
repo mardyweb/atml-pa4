@@ -1,0 +1,49 @@
+L,dtype,backend,status,matches_default,fwd_ms,fwd_bwd_ms,fwd_bwd_status,fwd_extra_alloc_mb
+256,fp32,FLASH_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+256,fp32,EFFICIENT_ATTENTION,ok,True,0.12472349999370635,0.6213215000343553,ok,0.525312
+256,fp32,MATH,ok,False,0.4616670000245904,1.2592580000045928,ok,5.507584
+256,fp32,CUDNN_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+256,fp16,FLASH_ATTENTION,ok,True,0.08862750001981112,0.5917099999805941,ok,0.27136
+256,fp16,EFFICIENT_ATTENTION,ok,False,0.10127549995786467,0.6476760000282411,ok,0.263168
+256,fp16,MATH,ok,False,0.5177419999427002,1.5012014999911116,ok,7.080448
+256,fp16,CUDNN_ATTENTION,ok,False,0.10924099996145742,0.590499499935504,ok,0.263168
+512,fp32,FLASH_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+512,fp32,EFFICIENT_ATTENTION,ok,True,0.17145350000191684,0.7444805000318411,ok,1.0496
+512,fp32,MATH,ok,False,0.535686500029442,1.3079599999628044,ok,20.976128
+512,fp32,CUDNN_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+512,fp16,FLASH_ATTENTION,ok,True,0.1060265000205618,0.605844500000785,ok,2.671616
+512,fp16,EFFICIENT_ATTENTION,ok,False,0.11559299997543349,0.6253384999581613,ok,0.525312
+512,fp16,MATH,ok,False,0.5786735000015142,1.4960119999614108,ok,24.121856
+512,fp16,CUDNN_ATTENTION,ok,False,0.11405949999243603,0.6071944999916923,ok,0.525312
+1024,fp32,FLASH_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+1024,fp32,EFFICIENT_ATTENTION,ok,True,0.28386949992409427,0.9652909999999792,ok,2.098176
+1024,fp32,MATH,ok,False,0.8349070000122083,1.9550524999658592,ok,81.797632
+1024,fp32,CUDNN_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+1024,fp16,FLASH_ATTENTION,ok,True,0.10569649998615205,0.6103604999907475,ok,9.602048
+1024,fp16,EFFICIENT_ATTENTION,ok,False,0.1566390000107276,0.7070629999930134,ok,1.0496
+1024,fp16,MATH,ok,False,0.917641499995625,2.077192499996272,ok,88.089088
+1024,fp16,CUDNN_ATTENTION,ok,False,0.14589300008083228,0.6043694999675608,ok,1.0496
+2048,fp32,FLASH_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+2048,fp32,EFFICIENT_ATTENTION,ok,True,0.6325299999616618,1.871430499932103,ok,4.195328
+2048,fp32,MATH,ok,False,2.5416650000238405,6.580304000010528,ok,322.978304
+2048,fp32,CUDNN_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+2048,fp16,FLASH_ATTENTION,ok,True,0.15777150002804774,0.6534830000077818,ok,2.163712
+2048,fp16,EFFICIENT_ATTENTION,ok,False,0.2518585000075291,1.0206334999907085,ok,2.098176
+2048,fp16,MATH,ok,False,2.725116000021899,6.808179500012557,ok,335.561216
+2048,fp16,CUDNN_ATTENTION,ok,False,0.20293100004664666,0.7136279999713224,ok,2.098176
+4096,fp32,FLASH_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+4096,fp32,EFFICIENT_ATTENTION,ok,True,1.6549575000226469,5.50376099999994,ok,8.389632
+4096,fp32,MATH,ok,False,7.9322299999944335,17.609972499997184,ok,1283.490304
+4096,fp32,CUDNN_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+4096,fp16,FLASH_ATTENTION,ok,True,0.2971734999732689,1.0744410000143034,ok,4.3264
+4096,fp16,EFFICIENT_ATTENTION,ok,False,0.5397554999717613,2.1033390000297914,ok,4.195328
+4096,fp16,MATH,ok,False,9.101965500008191,18.447063999985858,ok,1308.656128
+4096,fp16,CUDNN_ATTENTION,ok,False,0.3091515000619438,0.9917600000335369,ok,4.195328
+8192,fp32,FLASH_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+8192,fp32,EFFICIENT_ATTENTION,ok,True,3.890995999995539,13.542719999918518,ok,16.77824
+8192,fp32,MATH,ok,False,27.424527999983184,63.66006399997559,ok,5117.116928
+8192,fp32,CUDNN_ATTENTION,unsupported: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/t,False,,,,
+8192,fp16,FLASH_ATTENTION,ok,True,0.788670999952501,2.6180235000765606,ok,8.651776
+8192,fp16,EFFICIENT_ATTENTION,ok,False,1.5180455000063375,6.26098150002008,ok,8.389632
+8192,fp16,MATH,ok,False,30.020982499991078,66.5501429999722,ok,5167.448576
+8192,fp16,CUDNN_ATTENTION,ok,False,0.7944470000325055,2.5792679999767643,ok,8.389632
