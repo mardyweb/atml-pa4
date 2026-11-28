@@ -6,6 +6,7 @@ Code and machine-readable results for Programming Assignment 4.
 |---|---|---|
 | 1. Model compression (pruning and quantization of `Qwen/Qwen2.5-1.5B`) | `task1_compression.ipynb` | `results/task1/` |
 | 2. Attention and memory (exact attention operators, MQAR, KV-cache compression of `Qwen/Qwen2.5-1.5B-Instruct`) | `task2_attention_memory.ipynb` | `results/task2/` |
+| 3. Policy distillation and speculative decoding (target `Qwen/Qwen2.5-1.5B-Instruct`, draft `Qwen/Qwen2.5-0.5B-Instruct`) | `task3_speculative_decoding.ipynb` | `results/task3/` |
 
 ## Reproduce Task 1
 
@@ -73,6 +74,54 @@ the token embedding matrix).
 - `tables/`: all tables as CSV (`partA_*`, `partB_*`, `partC_*`)
 - `figures/`: all figures as PDF and PNG (`fig_a_*`, `fig_b_*`, `fig_c_*`)
 
+## Reproduce Task 3
+
+1. Open `task3_speculative_decoding.ipynb` in Google Colab and select a GPU runtime (A100 or L4; a T4 also works but is slower).
+2. Optional, for the automatic push in the last cell: add a GitHub token with write access to this repository as the
+   Colab secret `GH_TOKEN` (key icon in the sidebar, notebook access on).
+3. Run all cells top to bottom. The first cell mounts Google Drive, clones `atml-pa4-datasets`, installs its pinned
+   requirements, and runs `python scripts/setup_data.py --public` and `python scripts/check_setup.py`.
+4. Outputs are written to `MyDrive/atml_pa4/task3_out/`, zipped to `task3_out.zip`, and pushed to `results/task3/`.
+
+Notes:
+
+- Every stage is cached under `task3_out/` (prefix banks, teacher pool, the four adapters with their logs, per-position
+  alignment metrics, benchmark runs saved per prompt). Re-running resumes; delete a file to recompute it.
+- Prefix banks (i) target and (ii) original draft come from `python scripts/setup_data.py --prefix-banks` when that script
+  runs. With the pinned `transformers==4.57.1` its `generate(..., generator=...)` call raises an error, so the notebook
+  then builds both banks itself with the same prompts, sampling settings, 192-token cap and position rule.
+  `banks/bank_info.json` records which source was used. Bank (iii) always comes from this notebook's exact sampler.
+- `SMOKE = True` runs tiny settings end to end. Smoke outputs go to a separate folder and are not reportable.
+
+## Task 3 design
+
+| Part | Step | What is run |
+|---|---|---|
+| Exact speculative sampler | 1 | Draft proposals, one target verification pass, accept/reject, positive residual, bonus token, cache rollback; chi-square test of the joint distribution on a three-symbol Markov toy (100,000 sequences) with a negative control; mechanics and real-model cache checks |
+| Isolated costs | 2 | Warm draft step, target step and verification-pass cost at context lengths 64, 256, 512 |
+| Prefix banks | setup | `teacher`, `original_draft`, `exact_spec_original_gamma4`, and one frozen rollout bank per trained student |
+| `off_6304`, `off_6305` | 3 | Off-policy distillation on a frozen pool of one teacher response per training prompt |
+| `on_6304`, `on_6305` | 4 | On-policy distillation on fresh rollouts of the current student |
+| Alignment | 5 | Forward KL, reverse KL, TV, expected acceptance, greedy agreement for every draft on identical prefixes |
+| Benchmark | 2, 6 | Original and four merged drafts, gamma 2 and 4, 120 prompts, two repetitions, adjacent target-only run, per-round timers; fixed-64-token diagnostic; one unmerged adapter |
+| Workload and task analysis | 7 | Outcomes by workload and output length, expected against measured acceptance, standalone answer quality, deployment break-even |
+
+Distillation follows the fixed settings of the manual: 40,000 teacher-scored tokens per run (30,000 mathematics, 10,000
+short form), caps 192 and 32, temperature 1, microbatch 1, one update per 256 scored tokens, AdamW (LR 3e-4, weight
+decay 0.01), FP16 backbone with FP32 LoRA parameters (r=8, alpha=16, q/k/v/o projections), gradient scaling and clipping
+at 1.0. Choices the manual leaves open (prompt format, schedule rule, pool definition, benchmark order) are recorded in
+`results/task3/config_env.json`.
+
+## Output files (`results/task3/`)
+
+- `config_env.json`, `local_source_revisions.json`, `selection_ids.json`: hyperparameters, versions, revisions, prompt IDs, tokenizer check
+- `banks/`: every prefix bank with prompt ID, sampled response tokens, saved positions and producing checkpoint
+- `distill/`: teacher pool, the four LoRA adapters (`*.pt`), per-run logs and every training presentation (source ID,
+  rollout seed, response tokens, termination reason, scored tokens)
+- `bench/`: per-run benchmark records (`primary`, `fixed64`, `unmerged`) and the answer-quality generations
+- `matched_continuations.json`: matched-prompt continuations for target-only and every draft
+- `tables/`: all tables as CSV; `figures/`: all figures as PDF and PNG
+
 ## Task 1 conditions
 
 | Name | Step | Description |
@@ -99,8 +148,8 @@ the token embedding matrix).
 
 `transformers==4.57.1`, `huggingface_hub==0.36.2`, `datasets>=3,<5` (the course data repository's
 `requirements-public.txt`), plus the PyTorch build that ships with the Colab GPU runtime. See `requirements.txt`.
-The exact versions used for the reported runs are recorded in `results/task1/config_env.json` and
-`results/task2/config_env.json`.
+The exact versions used for the reported runs are recorded in `config_env.json` under `results/task1/`,
+`results/task2/` and `results/task3/`.
 
 ## Attribution
 
@@ -117,6 +166,10 @@ The exact versions used for the reported runs are recorded in `results/task1/con
 - Task 2 Part C: the eviction rules are simplified versions of attention-sink plus recent-token retention and of
   SnapKV (Li et al., 2024): one position set shared by all layers and heads instead of head-specific selection.
   The grouped KV quantization layouts follow KIVI (Liu et al., 2024). No code was copied from the reference repositories.
+- Task 3: exact speculative sampling follows Leviathan et al. (2023); the distillation objective and the off-policy
+  and on-policy prefix sources follow DistillSpec (Zhou et al., 2024) and generalized knowledge distillation
+  (Agarwal et al., 2024); the adapter is a plain LoRA layer (Hu et al., 2022). The sampler, the LoRA layer, the training
+  loop and the merge are written from the papers. Batched rollouts use `generate` from Hugging Face Transformers.
 - HellaSwag prompt formatting and `acc_norm` follow the `hellaswag` task (version 1.0) of
   `EleutherAI/lm-evaluation-harness`, reimplemented in the notebook.
 - Coding assistance from an LLM was used, as permitted by the assignment. The report text is my own.
