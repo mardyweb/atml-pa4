@@ -1,0 +1,59 @@
+1. Layer-output error ||W'x - Wx||^2 / ||Wx||^2 over 196 projections; hidden-state error at the last block
+                mean  median     max  last_block_hidden_err
+method    s                                                
+magnitude 25  0.0087  0.0068  0.0484                 0.0810
+          50  0.0545  0.0532  0.1409                 0.3651
+          75  0.2067  0.2232  0.7454                 1.2675
+owl       50  0.0250  0.0205  0.0719                 0.0831
+          75  0.1024  0.0954  0.3665                 0.4794
+wanda     25  0.0027  0.0022  0.0076                 0.0092
+          50  0.0239  0.0190  0.0670                 0.0860
+          75  0.1020  0.1045  0.3561                 0.4872
+wanda24   50  0.0484  0.0436  0.1531                 0.3597
+method    magnitude                   wanda                
+s                25      50      75      25      50      75
+name                                                       
+q_proj       0.0027  0.0222  0.0779  0.0006  0.0056  0.0177
+k_proj       0.0023  0.0196  0.0802  0.0006  0.0055  0.0196
+v_proj       0.0133  0.0695  0.2267  0.0029  0.0267  0.1245
+o_proj       0.0157  0.0836  0.3582  0.0040  0.0348  0.1812
+gate_proj    0.0029  0.0333  0.2059  0.0015  0.0135  0.0865
+up_proj      0.0157  0.0925  0.2600  0.0053  0.0453  0.1861
+down_proj    0.0083  0.0606  0.2378  0.0042  0.0359  0.0984
+projections where Wanda error < magnitude error: {25: '100%', 50: '100%', 75: '100%'}
+
+2. Outlier ratios (% of weights with Wanda score > M x the projection's mean), mean [min, max] over blocks
+  M=3: q 4.30 [3.63, 5.63]; k 4.64 [3.65, 6.26]; v 4.07 [2.63, 7.30]; o 4.37 [2.75, 5.76]; gate 2.92 [2.04, 3.72]; up 2.68 [2.17, 3.58]; down 3.49 [2.78, 4.70]
+  M=5: q 1.29 [0.86, 2.34]; k 1.63 [0.99, 3.17]; v 1.24 [0.29, 5.07]; o 0.86 [0.18, 1.65]; gate 0.76 [0.52, 1.02]; up 0.38 [0.17, 0.72]; down 0.52 [0.18, 1.17]
+  M=10: q 0.33 [0.19, 0.74]; k 0.44 [0.12, 1.00]; v 0.30 [0.02, 1.67]; o 0.08 [0.02, 0.29]; gate 0.25 [0.13, 0.50]; up 0.05 [0.02, 0.13]; down 0.05 [0.01, 0.32]
+  highest (M=5): block 27 v 5.07%, block 26 v 4.96%, block 25 v 4.48%, block 27 k 3.17%, block 25 k 3.05%, block 26 k 2.82%
+  lowest (M=5): block 9 up 0.17%, block 6 up 0.17%, block 26 o 0.18%, block 8 up 0.18%, block 9 down 0.18%, block 4 up 0.19%
+  block outlier ratio, M=10: highest blocks [27, 2, 0, 1, 5], lowest [9, 7, 13, 10, 25]; OWL sparsity 43.6-53.6%
+  block outlier ratio, M=5: highest blocks [0, 2, 1, 27, 3], lowest [7, 9, 8, 6, 10]; OWL sparsity 63.5-79.5%
+  rank agreement of block ratios, M=10 vs M=5: Spearman 0.87
+  magnitude 50%: Spearman(outlier ratio, layer error) all projections -0.61, within each projection type +0.07
+  magnitude 75%: Spearman(outlier ratio, layer error) all projections -0.57, within each projection type +0.01
+  wanda 50%: Spearman(outlier ratio, layer error) all projections -0.74, within each projection type -0.49
+  wanda 75%: Spearman(outlier ratio, layer error) all projections -0.65, within each projection type -0.37
+  50%: Spearman(block ratio, mean Wanda layer error) -0.60; mean layer error OWL vs Wanda: high-outlier blocks 0.0186 vs 0.0203, low-outlier blocks 0.0314 vs 0.0275
+  75%: Spearman(block ratio, mean Wanda layer error) -0.23; mean layer error OWL vs Wanda: high-outlier blocks 0.0846 vs 0.0968, low-outlier blocks 0.1202 vs 0.1072
+
+3. HellaSwag raw accuracy: columns hs_acc and hs_dacc_pp of tables/quality.csv; paired CIs in tables/bootstrap_ci.csv
+
+4. Magnitude vs Wanda masks (share of Wanda-pruned weights that magnitude pruning would also prune, same per-row counts)
+s            25    50    75
+name                       
+q_proj     86.3  88.5  90.3
+k_proj     87.5  89.2  90.4
+v_proj     86.4  89.2  91.0
+o_proj     83.5  86.6  90.7
+gate_proj  93.7  94.2  92.5
+up_proj    92.7  93.7  92.5
+down_proj  88.1  89.4  89.7
+  size-weighted: {25: '90.7%', 50: '91.9%', 75: '91.5%'}
+  2:4 vs unstructured Wanda: mask agreement 0.809, kept Wanda-score mass 0.938
+  input norm spread attn: max/median 24.7 [17.3, 36.2], p99/median 6.28
+  input norm spread down: max/median 175.6 [3.5, 2815.8], p99/median 3.15
+  input norm spread mlp: max/median 20.6 [13.5, 49.6], p99/median 3.28
+  input norm spread o: max/median 10.7 [4.2, 25.4], p99/median 3.91
+  Spearman(p99/median input norm, overlap): {25: np.float64(-0.58), 50: np.float64(-0.56), 75: np.float64(-0.41)}
