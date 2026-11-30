@@ -1,4 +1,4 @@
-# ATML PA4 (EE-5102 / CS-6304, Fall 2026)
+# ATML PA4 
 
 Code and machine-readable results for Programming Assignment 4.
 
@@ -172,4 +172,4 @@ The exact versions used for the reported runs are recorded in `config_env.json` 
   loop and the merge are written from the papers. Batched rollouts use `generate` from Hugging Face Transformers.
 - HellaSwag prompt formatting and `acc_norm` follow the `hellaswag` task (version 1.0) of
   `EleutherAI/lm-evaluation-harness`, reimplemented in the notebook.
-- Coding assistance from an LLM was used, as permitted by the assignment. The report text is my own.
+- Coding assistance from an LLM was used, as permitted by the assignment. 
